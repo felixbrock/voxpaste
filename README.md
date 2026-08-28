@@ -1,3 +1,5 @@
+
+
 ![Voxpaste Banner](images/voxpaste_banner.png)
 
 <p align="center">
@@ -310,3 +312,4 @@ Alternatively, tools like [Raycast](https://www.raycast.com/), [Alfred](https://
 - Verify the file exists: `cat ~/.config/voxpaste/.env`
 - Make sure there are no extra spaces around the `=` sign
 - Ensure you have the correct API key variable for your provider (`MISTRAL_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, `DEEPGRAM_API_KEY`, or `OPENROUTER_API_KEY`)
+- If `VOXPASTE_FALLBACK_PROVIDER` is set, make sure the fallback provider's API key is also configured
