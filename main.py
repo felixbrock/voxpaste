@@ -33,7 +33,7 @@ CHANNELS = 1
 CONFIG_DIR = Path.home() / ".config" / "voxpaste"
 CACHE_DIR = Path.home() / ".cache" / "voxpaste"
 
-PROVIDERS = ["mistral", "openai", "groq", "deepgram", "openrouter"]
+PROVIDERS = ["mistral", "openai", "groq", "deepgram", "greenpt", "openrouter"]
 CLEANING_PROVIDERS = ["mistral", "openai", "groq", "openrouter"]
 RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504}
 MAX_API_ATTEMPTS = 3
@@ -229,6 +229,13 @@ class DeepgramProvider:
         )
         result = response.json()
         return result["results"]["channels"][0]["alternatives"][0]["transcript"]
+
+
+class GreenPTProvider(DeepgramProvider):
+    """GreenPT pre-recorded audio uses the Deepgram-compatible listen API."""
+
+    API_BASE_URL = "https://api.greenpt.ai/v1/listen"
+    DEFAULT_MODEL = "green-s"
 
 
 class OpenRouterProvider:
@@ -577,6 +584,7 @@ def build_provider(provider_name: str, env_file: Path) -> Provider:
         "openai": "OPENAI_API_KEY",
         "groq": "GROQ_API_KEY",
         "deepgram": "DEEPGRAM_API_KEY",
+        "greenpt": "GREENPT_API_KEY",
         "openrouter": "OPENROUTER_API_KEY",
     }
     model_env_map = {
@@ -584,6 +592,7 @@ def build_provider(provider_name: str, env_file: Path) -> Provider:
         "openai": "OPENAI_MODEL",
         "groq": "GROQ_MODEL",
         "deepgram": "DEEPGRAM_MODEL",
+        "greenpt": "GREENPT_MODEL",
         "openrouter": "OPENROUTER_MODEL",
     }
     provider_classes = {
@@ -591,6 +600,7 @@ def build_provider(provider_name: str, env_file: Path) -> Provider:
         "openai": OpenAIProvider,
         "groq": GroqProvider,
         "deepgram": DeepgramProvider,
+        "greenpt": GreenPTProvider,
         "openrouter": OpenRouterProvider,
     }
 

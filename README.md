@@ -12,7 +12,7 @@
 
 ---
 
-**Voxpaste** is a lightweight CLI tool with **multi-provider support** that turns your voice into text and drops it straight into your clipboard. Choose from Mistral, OpenAI, Groq, Deepgram, or OpenRouter.
+**Voxpaste** is a lightweight CLI tool with **multi-provider support** that turns your voice into text and drops it straight into your clipboard. Choose from Mistral, OpenAI, Groq, Deepgram, GreenPT, or OpenRouter.
 
 Stop typing. Start speaking.
 
@@ -33,7 +33,7 @@ voxpaste --clean
 ### Why Voxpaste?
 
 - **Two modes, two workflows** — Raw for LLMs, clean for everything else
-- **Multiple providers** — Choose from Mistral, OpenAI, Groq, Deepgram, or OpenRouter—not locked into a single service
+- **Multiple providers** — Choose from Mistral, OpenAI, Groq, Deepgram, GreenPT, or OpenRouter—not locked into a single service
 - **Blazing fast** — Sub-second transcription latency with optimized providers
 - **Zero friction** — Record → transcribe → clipboard, all in one command
 - **Built for AI workflows** — Designed for developers who talk to AI all day. Bind it to a hotkey and invoke it from anywhere
@@ -47,6 +47,7 @@ voxpaste --clean
   - [Mistral](https://console.mistral.ai/) (default)
   - [OpenAI](https://platform.openai.com/api-keys)
   - [Groq](https://console.groq.com/keys)
+  - [GreenPT](https://account.greenpt.ai/api/keys)
   - [Deepgram](https://console.deepgram.com/)
   - [OpenRouter](https://openrouter.ai/keys)
 - System dependencies for audio recording and clipboard:
@@ -129,6 +130,7 @@ Voxpaste supports multiple speech-to-text providers. Set `VOXPASTE_PROVIDER` to 
 | Mistral    | `mistral` (default) | voxtral-mini-latest              | **Best latency**, good accuracy           |
 | Groq       | `groq`              | whisper-large-v3                 | **Best latency**, generous free tier      |
 | OpenAI     | `openai`            | whisper-1                        | Most widely used, higher latency          |
+| GreenPT    | `greenpt`           | green-s                          | EU pre-recorded audio endpoint           |
 | Deepgram   | `deepgram`          | nova-2                           | Real-time focused, higher latency         |
 | OpenRouter | `openrouter`        | mistralai/voxtral-small-24b-2507 | Access to multiple models via unified API |
 
@@ -154,6 +156,7 @@ You can customize which model to use for each provider by setting the correspond
 | Mistral    | `MISTRAL_MODEL`      | `voxtral-mini-latest`              | Check [Mistral docs](https://docs.mistral.ai/) for available models                                                                      |
 | OpenAI     | `OPENAI_MODEL`       | `whisper-1`                        | Currently only `whisper-1` is available                                                                                                  |
 | Groq       | `GROQ_MODEL`         | `whisper-large-v3`                 | `whisper-large-v3-turbo`, `distil-whisper-large-v3-en`                                                                                   |
+| GreenPT    | `GREENPT_MODEL`      | `green-s`                          | `green-s-pro` - see [GreenPT docs](https://docs.greenpt.ai/audio-prerecorded) |
 | Deepgram   | `DEEPGRAM_MODEL`     | `nova-2`                           | `nova`, `enhanced`, `base` - see [Deepgram docs](https://developers.deepgram.com/docs/model)                                             |
 | OpenRouter | `OPENROUTER_MODEL`   | `mistralai/voxtral-small-24b-2507` | `google/gemini-2.5-flash`, `google/gemini-3-flash-preview` - see [audio models](https://openrouter.ai/models?supported_parameters=audio) |
 
@@ -195,6 +198,10 @@ Configuration is stored in `~/.config/voxpaste/.env`. See [`.env.example`](.env.
    # For Groq
    echo "VOXPASTE_PROVIDER=groq" > ~/.config/voxpaste/.env
    echo "GROQ_API_KEY=your-api-key-here" >> ~/.config/voxpaste/.env
+
+   # For GreenPT
+   echo "VOXPASTE_PROVIDER=greenpt" > ~/.config/voxpaste/.env
+   echo "GREENPT_API_KEY=your-api-key-here" >> ~/.config/voxpaste/.env
 
    # For Deepgram
    echo "VOXPASTE_PROVIDER=deepgram" > ~/.config/voxpaste/.env
@@ -250,7 +257,7 @@ Use the `--clean` flag to automatically clean up your transcriptions using an LL
 voxpaste --clean
 ```
 
-By default, cleaning uses the same provider as your STT transcription. To customize the cleaning provider and model, configure them in `~/.config/voxpaste/.env`:
+By default, cleaning uses the same provider as your STT transcription. If you use GreenPT or Deepgram for transcription, set `VOXPASTE_CLEANING_PROVIDER` to a supported cleaning provider and configure its key before using `--clean`. To customize the cleaning provider and model, configure them in `~/.config/voxpaste/.env`:
 
 ```bash
 # Use Groq for fast, cost-effective cleaning
@@ -309,4 +316,4 @@ Alternatively, tools like [Raycast](https://www.raycast.com/), [Alfred](https://
 
 - Verify the file exists: `cat ~/.config/voxpaste/.env`
 - Make sure there are no extra spaces around the `=` sign
-- Ensure you have the correct API key variable for your provider (`MISTRAL_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, `DEEPGRAM_API_KEY`, or `OPENROUTER_API_KEY`)
+- Ensure you have the correct API key variable for your provider (`MISTRAL_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, `DEEPGRAM_API_KEY`, `GREENPT_API_KEY`, or `OPENROUTER_API_KEY`)
